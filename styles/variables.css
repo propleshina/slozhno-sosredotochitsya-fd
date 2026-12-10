@@ -1,4 +1,20 @@
-/*
-  Переменные для вашего проекта
-  и их переопределение под различные устройства
-*/
+:root {
+  color-scheme: dark;
+  --background-image: url(../images/cover-image-dark.png);
+  --background-color: #000028;
+  --text-color: #f1b2ce;
+  --title-color: #db00ff;
+  --header-title-color: var(--title-color);
+  --accent-color: #ff0070;
+  --title-decor-color: #000028;
+  --button-hover-color: rgb(255 0 112 / 0.4);
+  --control-color: var(--accent-color);
+  --corner-color: var(--accent-color);
+  --section-title-color: var(--accent-color);
+  --font-family: "IBM Plex mono", monospace;
+  --font-size: 18px;
+  --header-title-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  --section-gap: 50px;
+  --content-padding: 10px;
+  --card-gap: 20px;
+}

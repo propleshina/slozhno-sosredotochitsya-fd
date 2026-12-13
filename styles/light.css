@@ -1,5 +1,4 @@
 :root.theme-light {
-  color-scheme: light;
   --background-image: url(../images/cover-image-light.png);
   --background-color: #fff1f7;
   --text-color: #353430;
@@ -18,7 +17,6 @@
 
 @media (prefers-color-scheme: light) {
   :root.theme-auto {
-    color-scheme: light;
     --background-image: url(../images/cover-image-light.png);
     --background-color: #fff1f7;
     --text-color: #353430;

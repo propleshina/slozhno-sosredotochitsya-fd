@@ -1,8 +1,61 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-block-size: 100vh;
+  color: var(--text-color);
+  background-color: var(--background-color);
+  background-image: var(--background-image);
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  font-family: var(--font-family), sans-serif;
+}
+
+.decorated-zone {
+  position: relative;
+}
+
+.decorated-zone::before,
+.decorated-zone::after {
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  content: "";
+  pointer-events: none;
+}
+
+.decorated-zone::before {
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  border-block-start: 1px solid var(--corner-color);
+  border-inline-end: 1px solid var(--corner-color);
+}
+
+.decorated-zone::after {
+  inset-block-end: 10px;
+  inset-inline-start: 10px;
+  border-block-end: 1px solid var(--corner-color);
+  border-inline-start: 1px solid var(--corner-color);
+}
+
+.title-decor {
+  color: var(--title-decor-color);
+  background-color: var(--accent-color);
+  font-weight: 700;
+  font-size: var(--font-size);
+  line-height: 1.3;
+}
+
+.title-decor__regular {
+  font-weight: 400;
+}
+
 .header {
   display: grid;
   grid-template-rows: 1fr auto;
   block-size: 100vh;
-  block-size: 100svh;
   min-block-size: 668px;
   padding: var(--content-padding);
 }
@@ -104,10 +157,13 @@
   display: grid;
   gap: var(--section-gap);
   padding-inline: var(--content-padding);
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
 }
 
 .article {
   display: grid;
+  min-inline-size: 0;
   gap: var(--section-gap);
 }
 
@@ -115,6 +171,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
+  min-inline-size: 0;
   gap: var(--card-gap);
 }
 
@@ -139,7 +196,7 @@
   min-inline-size: 0;
 }
 
-.article__section:nth-child(3) > .section > .section {
+.section--nested {
   margin-block-start: 10px;
 }
 
@@ -170,6 +227,8 @@
 
 .gallery {
   display: grid;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   gap: 10px;
 }
 
@@ -177,10 +236,14 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 
 .gallery__image {
   display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   inline-size: 100%;
   object-fit: cover;
 }
@@ -200,12 +263,6 @@
 }
 
 @media (min-width: 768px) {
-  :root {
-    --content-padding: 20px;
-    --section-gap: 80px;
-    --header-title-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
-  }
-
   .header {
     min-block-size: 1024px;
     grid-template-rows: 1fr auto 1fr;
@@ -217,6 +274,11 @@
     align-self: end;
     margin-block-start: 0;
     margin-block-end: 173px;
+  }
+
+  .header__rec {
+    inset-block-start: 20px;
+    inset-inline-end: 29px;
   }
 
   .cover {
@@ -240,19 +302,15 @@
     grid-template-columns: minmax(236px, 1fr) minmax(0, 2fr);
   }
 
-  /* В первой секции обе карточки находятся вместе во второй колонке. */
-  .article__section:first-child > .article__cards {
+  .article__section--intro > .article__cards {
     grid-column: 2;
   }
 
-  /* На планшете заголовок и три причины идут вертикально — это сохраняет
-     читаемый порядок и не сжимает карточки в слишком узкие колонки. */
-  .article__section:nth-child(2) {
+  .article__section--reasons {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* В третьей секции советы располагаются справа от общего заголовка. */
-  .article__section:nth-child(3) > .section {
+  .article__section--tips > .section {
     grid-column: 2;
   }
 
@@ -265,9 +323,8 @@
   }
 
   .gallery__list {
-    /* Сетка квадратная, а каждая из трёх колонок имеет одинаковую ширину. */
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: repeat(3, minmax(0, 1fr));
+    grid-template-rows: 192px 230px 318px;
     grid-template-areas:
       "sunset sunset icecream"
       "tape books icecream"
@@ -280,28 +337,29 @@
     block-size: 100%;
   }
 
-  .gallery__image:nth-child(1) {
+  .gallery__image--sunset {
     grid-area: sunset;
   }
 
-  .gallery__image:nth-child(2) {
+  .gallery__image--icecream {
     grid-area: icecream;
   }
 
-  .gallery__image:nth-child(3) {
+  .gallery__image--tape {
     grid-area: tape;
   }
 
-  .gallery__image:nth-child(4) {
+  .gallery__image--books {
     grid-area: books;
   }
 
-  .gallery__image:nth-child(5) {
+  .gallery__image--street {
     grid-area: street;
   }
 
   .footer {
     min-block-size: 1024px;
+    margin-top: 20px;
   }
 
   .decorated-zone::before {
@@ -335,21 +393,25 @@
     margin-block-end: 114px;
   }
 
-  .article__section:first-child,
-  .article__section:nth-child(3) {
-    grid-template-columns: minmax(315px, 1fr) minmax(0, 2fr);
+  .article__section--intro,
+  .article__section--tips {
+    grid-template-columns: minmax(0, 315px) minmax(0, 1fr);
   }
 
-  .article__section:nth-child(2) {
+  .article__section--reasons {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .article__section:nth-child(2) > .section__title {
+  .article__section--reasons > .section__title {
     grid-column: 1 / -1;
   }
 
   .section__title {
-    inline-size: 236px;
+    inline-size: 315px;
+  }
+
+  .gallery__list {
+    grid-template-rows: 260px 315px 433px;
   }
 
   .footer {

@@ -1,5 +1,4 @@
 :root.theme-dark {
-  color-scheme: dark;
   --background-image: url(../images/cover-image-dark.png);
   --background-color: #000028;
   --text-color: #f1b2ce;
